@@ -1,5 +1,11 @@
-pipeline {
+AQ.Ab8RN6I3kvXaEyUUm2KdATfxLojTenNYtqSOIB6deOOKC3Rn_A
+Gemini API Key
+projects/691606441117
+691606441117
 
+
+
+pipeline {
     agent any
 
     stages {
@@ -15,7 +21,6 @@ pipeline {
 
         stage('Build and Test') {
             steps {
-
                 echo 'Executing Python application'
 
                 sh '''
@@ -30,7 +35,6 @@ pipeline {
                     fi
 
                     cat build.log
-
                     exit $STATUS
                 '''
             }
@@ -38,18 +42,15 @@ pipeline {
     }
 
     post {
-
         failure {
-
             echo 'Build failed! Starting AI analysis.'
 
             withCredentials([
                 string(
-                    credentialsId: 'Gemini API Key',
-                    variable: 'Gemini API Key'
+                    credentialsId: 'gemini-api-key',
+                    variable: 'GEMINI_API_KEY'
                 )
             ]) {
-
                 sh '''
                     set +x
                     python3 analyze_failure.py || true
@@ -62,7 +63,3 @@ pipeline {
         }
     }
 }
-
-
-
-AQ.Ab8RN6JpslM0SefoLqMTy-L6EwUXDcjxqZ9mVKy5tiEJWZ4MpA
