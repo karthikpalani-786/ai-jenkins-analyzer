@@ -3,7 +3,7 @@ print("Starting Python Application")
 print("==============================")
 
 a = 10
-b = 0
+b = 2
 
 print("Performing calculation...")
 
