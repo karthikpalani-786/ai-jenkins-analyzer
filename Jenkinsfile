@@ -41,7 +41,7 @@ pipeline {
 
             withCredentials([
                 string(
-                    credentialsId: 'gemini-api-key',
+                    credentialsId: 'GEMINI_API_KEY',
                     variable: 'GEMINI_API_KEY'
                 )
             ]) {
